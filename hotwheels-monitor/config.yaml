@@ -1,14 +1,52 @@
 products:
-- id: test1
-  title: Test HotWheels Car
-  url: https://www.firstcry.com/hotwheels/test-car/123456
-  pincode: '400001'
-- id: prod2
-  title: Hot wheels
-  url: ''
-  pincode: '401209'
-- id: prod3
-  title: Hot Wheels Turtles Party Wagon  Die-Cast Free Wheels...
-  url: https://www.firstcry.com//www.firstcry.com/hot-wheels/hot-wheels-turtles-party-wagon-die-cast-free-wheels-toy-car-color-and-style-may-vary/19124500/product-detail
-  pincode: '401209'
+  - id: nissan-gtr-r34
+    title: Nissan Skyline GT-R (BNR34)
+    url: https://www.firstcry.com/hot-wheels/hot-wheels-nissan-skyline-gt-rbnr34-die-cast-car-from-hw-j-importss-series-199-250-black/25045161/product-detail?ref2=shortlist_fc
+    pincode: '110053'
+
+  - id: bmw-m4-gt3
+    title: BMW M4 GT3 (Black)
+    url: https://www.firstcry.com/hot-wheels/hot-wheels-bmw-m4-gt3-die-cast-car-hw-starting-grid-73-250-black/25053204/product-detail?ref2=shortlist_fc
+    pincode: '110053'
+
+  - id: ford-gt40
+    title: Ford GT40 (Black)
+    url: https://www.firstcry.com/hot-wheels/hot-wheels-ford-gt40-die-cast-car-mid-engines-series-21-250-black/25052763/product-detail?ref2=shortlist_fc
+    pincode: '110053'
+
+  - id: porsche-911-gt3-rs
+    title: Porsche 911 GT3 RS (Cyan)
+    url: https://www.firstcry.com/hot-wheels/hot-wheels-porsche-911-gt3-rs-die-cast-model-cyan/25045656/product-detail?ref2=shortlist_fc
+    pincode: '110053'
+
+  - id: nissan-skyline-ht-2000gt-x
+    title: Nissan Skyline HT 2000GT-X (Treasure Hunt)
+    url: https://www.firstcry.com/hot-wheels/hot-wheels-nissan-skyline-ht-2000gt-x-244-250-toy-car-black/24776061/product-detail?ref2=shortlist_fc
+    pincode: '110053'
+
+  - id: continental-sth
+    title: '1964 Lincoln Continental (Super Treasure Hunt)'
+    url: https://www.firstcry.com/hot-wheels/hot-wheels-64-lincoln-continental-die-cast-model-best-in-class-series-38-250-purple/25045679/product-detail?ref2=shortlist_fc
+    pincode: '110053'
+
+  - id: ferrari-308-gts
+    title: Ferrari 308 GTS (Red)
+    url: https://www.firstcry.com/hot-wheels/hot-wheels-ferrari-308-gts-die-cast-carferrari-series-33-250-red/25052440/product-detail?ref2=shortlist_fc
+    pincode: '110053'
+
+  - id: rexy-tt
+    title: 'Porsche 911 GT3 R (992) Rexy + Fleet Flyer Transport'
+    url: https://www.firstcry.com/hot-wheels/hot-wheels-car-culture-team-transport-97-porsche-911-gt3-r992-with-fleet-flyer-transport-truck-in-light-green/24854850/product-detail?ref2=shortlist_fc
+    pincode: '110053'
+
+  - id: porsche-718-cayman-gt4
+    title: Porsche 718 Cayman GT4 (Yellow)
+    url: https://www.firstcry.com/hot-wheels/hotwheels-car-culture-deutschland-design-porsche-718-cayman-gt4-die-cast-model-4-5-yellow/24961445/product-detail?ref2=shortlist_fc
+    pincode: '110053'
+
+  - id: feline-lucky-gold-red-black
+    title: Feline Lucky Gold & Red/ Black
+    url: https://www.firstcry.com/hot-wheels/hot-wheels-feline-lucky-92-250-toy-car-gold-and-red-black/24776070/product-detail?ref2=shopping_cart
+    pincode: '110053'
+
 delay_between_requests: 3

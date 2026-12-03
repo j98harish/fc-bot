@@ -2,6 +2,48 @@
 
 This guide will help you test all notification channels locally before deploying to GitHub Actions.
 
+## ⚡ Quick Start (verified)
+
+Run everything from the `hotwheels-monitor/` folder.
+
+```bash
+# 1. Create a virtualenv and install dependencies (one time)
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+
+# 2. Add your credentials (this file is git-ignored - never commit it)
+cp env.example .env
+#    then set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in .env
+#    (no quotes, no spaces around "=")
+
+# 3. Open a chat with your bot in Telegram and press Start
+#    (bots cannot message you until you message them first)
+
+# 4. Send a test notification - expect "Telegram: ✅ SUCCESS"
+.venv/bin/python monitor.py --test
+
+# 5. Check stock once for every product in config.yaml
+.venv/bin/python monitor.py --ci
+```
+
+**What to expect from step 5:** one `Checking <product> (pincode …)` line per product. You only get a Telegram message when an item **changes** from out of stock to in stock; the last known status is stored in `state.json`.
+
+**To force a "back in stock" alert for testing:** add a product that is currently in stock to `config.yaml`, delete its entry from `state.json` (or set `"in_stock": false`), and run step 5 again.
+
+**Tracking products:** edit `config.yaml`. Each product needs a unique `id`, a `title`, the FirstCry `url` and your `pincode` (in quotes).
+
+### Running on GitHub Actions
+
+`.github/workflows/monitor.yml` checks stock every 15 minutes and commits `state.json` back to the repo.
+
+1. Push to the `main` branch of a repository you own (scheduled workflows only run on the default branch).
+2. Repo → **Settings → Secrets and variables → Actions → New repository secret**: add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
+3. Repo → **Settings → Actions → General → Workflow permissions**: select **Read and write permissions** (needed to save `state.json`).
+4. Repo → **Actions → HotWheels Monitor → Run workflow**: tick **test** to send a test message, or leave it unticked for a real stock check.
+5. Open the run's logs to see the results. GitHub may delay scheduled runs by a few minutes, and pauses them after 60 days with no repository activity.
+
+> 🔒 If a bot token ever gets committed or shared, revoke it in @BotFather (`/revoke`) and generate a new one.
+
 ## 📋 Prerequisites
 
 1. **Python 3.11+** installed
@@ -41,8 +83,8 @@ pip install -r requirements.txt
 
 3. **Update .env file:**
    ```env
-   TELEGRAM_BOT_TOKEN=your_actual_bot_token_here
-   TELEGRAM_CHAT_ID=your_actual_chat_id_here
+   TELEGRAM_BOT_TOKEN=your_bot_token_here
+   TELEGRAM_CHAT_ID=your_chat_id_here
    ```
 
 4. **Test Telegram:**

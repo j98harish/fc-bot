@@ -27,7 +27,7 @@ hotwheels-monitor/
 ├── requirements.txt           # Python dependencies
 ├── config.yaml                # Product + pincode list (auto-created)
 ├── state.json                 # Cache (do not edit manually)
-├── .env                       # Environment variables (create from env.example)
+├── .env                       # Your credentials (git-ignored, create from env.example)
 ├── env.example                # Sample environment configuration
 ├── test_telegram.py           # Test Telegram notifications
 ├── test_whatsapp.py           # Test WhatsApp notifications
